@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confeitaria Letty — Pet Food Artesanal em Curitiba</title>
+  <meta name="description" content="Bolos, kits festa, cupcakes, panetones e biscoitos naturais para cães e gatos em Curitiba. Personalizado por Zootecnista (UFPR) para celebrar com segurança." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="morango">
+
+  <!-- Header Minimalista Fixo -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="brand-lockup" aria-label="Confeitaria Letty Pet Food">
+      <span class="brand-badge">
+        <svg viewBox="0 0 36 22" width="30" height="18" aria-hidden="true">
+          <path d="M8.5 5.2a4.4 4.4 0 1 0-3.1 7.6 4.4 4.4 0 1 0 3.1 4h19a4.4 4.4 0 1 0 3.1-4 4.4 4.4 0 1 0-3.1-7.6h-19Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Confeitaria Letty</strong>
+        <small>PET FOOD • CURITIBA</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#cobertura">A Cobertura</a>
+      <a href="#cardapio">Escolha o Seu</a>
+      <a href="#historia">Zootecnista</a>
+    </nav>
+
+    <a
+      class="nav-cta"
+      href="https://wa.me/message/RJTRWTKMEAOTO1"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa-message="Olá Letty! 🐾 Vim pelo site da Confeitaria Letty e gostaria de saber mais sobre os bolos e petiscos naturais para o meu pet!"
+    >
+      <span>Pedir no WhatsApp</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         SEÇÃO 1: HERO EDITORIAL + PARALLAX + TROCA DE TEMA
+         ============================================================ -->
+    <section class="hero" id="hero" aria-label="Destaque Confeitaria Letty">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Palavra gigante atrás do produto -->
+      <div class="hero-backdrop-word" aria-hidden="true">
+        <span id="heroBigWord">BOLOS</span>
+      </div>
+
+      <!-- Camadas de Ingredientes Flutuantes Individuais (Mouse + Scroll Parallax) -->
+      <div class="parallax-stage" aria-hidden="true">
+        <img
+          src="assets/parallax_bone_pink.webp"
+          alt=""
+          class="p-item p-bone-bg"
+          data-parallax="0.32"
+          data-base-rot="-24"
+        />
+        <img
+          src="assets/parallax_paw_green.webp"
+          alt=""
+          class="p-item p-paw-mid"
+          data-parallax="0.88"
+          data-base-rot="14"
+        />
+        <img
+          src="assets/parallax_strawberry.webp"
+          alt=""
+          class="p-item p-straw-mid"
+          data-parallax="0.78"
+          data-base-rot="-16"
+        />
+        <img
+          src="assets/parallax_whisk.webp"
+          alt=""
+          class="p-item p-whisk-edge"
+          data-parallax="1.35"
+          data-base-rot="-8"
+        />
+        <img
+          src="assets/parallax_strawberry.webp"
+          alt=""
+          class="p-item p-straw-fg"
+          data-parallax="1.85"
+          data-base-rot="22"
+        />
+        <img
+          src="assets/parallax_bone_pink.webp"
+          alt=""
+          class="p-item p-bone-fg"
+          data-parallax="1.65"
+          data-base-rot="18"
+        />
+      </div>
+
+      <!-- Palco Central do Produto -->
+      <div class="hero-center">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>Personalizado por Zootecnista • Curitiba – PR</span>
+        </div>
+
+        <div class="hero-product-stage" id="heroProductStage">
+          <!-- Sombra projetada no piso andando a 1/4 do mouse -->
+          <div class="hero-floor-shadow" id="heroFloorShadow" aria-hidden="true"></div>
+
+          <!-- Imagem única de estúdio em alta nitidez (sem giro artificial e sem duplicação) -->
+          <img
+            id="heroProductImage"
+            class="hero-product-image"
+            src="assets/cake_hero_strawberry.webp"
+            alt="Bolo Espatuladinho Pet de Morango e Beterraba"
+          />
+        </div>
+
+        <!-- Barra inferior editorial do Hero: Info + CTA Direto + Seletor de Sabores/Temas -->
+        <div class="hero-bottom-bar">
+          <div class="hero-info">
+            <h1 id="heroTitle">Bolo Espatuladinho Frutas &amp; Beterraba</h1>
+            <p id="heroSubtitle">
+              Cobertura natural de iogurte com beterraba, morangos frescos e biscoito de aveia — feito para celebrar com segurança.
+            </p>
+            <div class="hero-meta-row">
+              <span class="meta-pill" id="heroPricePill">Kits a partir de R$ 59</span>
+              <a
+                id="heroDirectCta"
+                class="meta-pill meta-pill-action"
+                href="https://wa.me/message/RJTRWTKMEAOTO1"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Olá Letty! 🎂 Vi no site o Bolo Espatuladinho Frutas & Beterraba (kits a partir de R$ 59). Gostaria de fazer um orçamento para a festa do meu pet!"
+              >
+                Quero este no WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <div class="flavor-switcher" role="tablist" aria-label="Escolher criação em destaque">
+            <span class="switcher-label">Escolha o destaque</span>
+            <div class="switcher-pills">
+              <button class="flavor-pill is-active" data-flavor="morango" role="tab" aria-selected="true">
+                <span class="swatch" style="background:#3AA9E6"></span>
+                <span>Bolo Morango</span>
+              </button>
+              <button class="flavor-pill" data-flavor="festa" role="tab" aria-selected="false">
+                <span class="swatch" style="background:#DC5E87"></span>
+                <span>Bolo Festa</span>
+              </button>
+              <button class="flavor-pill" data-flavor="panetone" role="tab" aria-selected="false">
+                <span class="swatch" style="background:#CC7C36"></span>
+                <span>Panetone Pet</span>
+              </button>
+              <button class="flavor-pill" data-flavor="biscoitos" role="tab" aria-selected="false">
+                <span class="swatch" style="background:#4C9170"></span>
+                <span>Biscoitos</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#cobertura" class="scroll-cue" aria-label="Role para ver a cobertura caindo">
+        <span>Role para ver a magia</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 2: SEQUÊNCIA DE 48 FRAMES CONTROLADA PELA ROLAGEM
+         (Cobertura Natural de Beterraba & Iogurte Caindo no Bolo)
+         ============================================================ -->
+    <section class="pour-section" id="cobertura" aria-label="Cobertura natural controlada pela rolagem">
+      <div class="pour-sticky">
+        <div class="pour-grid">
+          <div class="pour-copy">
+            <span class="section-kicker">SCROLL INTERATIVO • 48 QUADROS</span>
+            <h2>Da massa natural à cobertura que eles <em>amam</em>.</h2>
+            <p class="pour-lead">
+              Role devagar para acompanhar a cobertura natural de iogurte com beterraba escorrendo sobre o bolo — zero açúcar, zero corante artificial.
+            </p>
+
+            <ol class="pour-steps" id="pourSteps">
+              <li class="pour-step is-active" data-step="0">
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Base fofinha &amp; segura</strong>
+                  <p>Massa leve com aveia e ingredientes selecionados por zootecnista.</p>
+                </div>
+              </li>
+              <li class="pour-step" data-step="1">
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Cobertura natural de beterraba</strong>
+                  <p>Cor vibrante vinda direto da beterraba natural com cremosidade suave.</p>
+                </div>
+              </li>
+              <li class="pour-step" data-step="2">
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Finalização artesanal de festa</strong>
+                  <p>Morangos frescos, rosetas cremosas e biscoito ossinho crocante no topo.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="pour-progress-wrap" aria-hidden="true">
+              <div class="pour-progress-track">
+                <div class="pour-progress-fill" id="pourProgressFill"></div>
+              </div>
+              <span class="pour-frame-counter" id="pourFrameCounter">QUADRO 01 / 48</span>
+            </div>
+          </div>
+
+          <div class="pour-canvas-stage">
+            <div class="pour-halo" aria-hidden="true"></div>
+            <canvas
+              id="pourCanvas"
+              class="pour-canvas"
+              width="600"
+              height="800"
+              aria-label="Animação quadro a quadro da cobertura natural caindo no bolo pet"
+            ></canvas>
+            <div class="pour-hint-badge" id="pourHintBadge">↓ Role para despejar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 3: ESCOLHA O SEU — VITRINE COM SOMBRA DE PROFUNDIDADE 1/4
+         E MENSAGENS PRÉ-ESCRITAS PARA WHATSAPP
+         ============================================================ -->
+    <section class="catalog-section" id="cardapio" aria-label="Cardápio Confeitaria Letty">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CARDÁPIO ARTESANAL • CÃES E GATOS</span>
+          <h2>Escolha o favorito do seu <em>melhor amigo</em></h2>
+          <p>Clique no item desejado para abrir o WhatsApp com o pedido já encaminhado — tudo feito sob encomenda em Curitiba.</p>
+        </div>
+
+        <div class="catalog-grid">
+          <!-- Card 1 -->
+          <article class="product-card" data-depth-card>
+            <div class="card-badge">Mais pedido</div>
+            <div class="card-visual">
+              <img src="assets/cake_party_artistic.webp" alt="" class="card-shadow-layer" aria-hidden="true" />
+              <img src="assets/cake_party_artistic.webp" alt="Bolo artístico de 2 andares para festa pet" class="card-product-layer" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Bolos Personalizados</h3>
+                <span class="card-price">A partir de R$ 59</span>
+              </div>
+              <p>Versões espatuladas ou artísticas temáticas (1 ou 2 andares) com nome e idade do seu pet.</p>
+              <a
+                class="card-cta-btn"
+                href="https://wa.me/message/RJTRWTKMEAOTO1"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Olá Letty! 🎂 Vi no site os Bolos Personalizados (kits a partir de R$ 59) e quero encomendar um para o meu pet! Nome/porte do pet: ___ | Data desejada: ___"
+              >
+                <span>Pedir bolo no WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="product-card" data-depth-card>
+            <div class="card-badge">Kit Festa</div>
+            <div class="card-visual">
+              <img src="assets/cupcake_kit.webp" alt="" class="card-shadow-layer" aria-hidden="true" />
+              <img src="assets/cupcake_kit.webp" alt="Cupcake pet acompanhado de coxinha e brigadeiro de alfarroba" class="card-product-layer" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Cupcakes, Coxinhas &amp; Brigadeiros</h3>
+                <span class="card-price">Sob orçamento</span>
+              </div>
+              <p>Cupcakes em 2 versões + docinhos de alfarroba, coxinhas pet e papelaria personalizada.</p>
+              <a
+                class="card-cta-btn"
+                href="https://wa.me/message/RJTRWTKMEAOTO1"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Olá Letty! 🧁 Vi no site o Kit Festa com Cupcakes, Coxinhas Pet e Brigadeiros de Alfarroba. Pode me passar as opções e valores?"
+              >
+                <span>Montar kit festa no WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Preço fechado R$ 36 -->
+          <article class="product-card" data-depth-card>
+            <div class="card-badge">Preço fechado</div>
+            <div class="card-visual">
+              <img src="assets/panetone_pet.webp" alt="" class="card-shadow-layer" aria-hidden="true" />
+              <img src="assets/panetone_pet.webp" alt="Panetone pet artesanal com aveia em flocos" class="card-product-layer" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Panetone Pet (~120g)</h3>
+                <span class="card-price">R$ 36</span>
+              </div>
+              <p>Massinha macia finalizada com aveia em flocos nos sabores <strong>Frango</strong> ou <strong>Alfarroba</strong>.</p>
+              <div class="card-quick-actions">
+                <a
+                  class="card-cta-btn"
+                  href="https://wa.me/message/RJTRWTKMEAOTO1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Olá Letty! 🎄 Quero encomendar o Panetone Pet (~120g — R$ 36) sabor Frango que vi no site! Quantidade: 1"
+                >
+                  <span>Pedir Frango (R$ 36) →</span>
+                </a>
+                <a
+                  class="card-cta-btn card-cta-secondary"
+                  href="https://wa.me/message/RJTRWTKMEAOTO1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Olá Letty! 🎄 Quero encomendar o Panetone Pet (~120g — R$ 36) sabor Alfarroba que vi no site! Quantidade: 1"
+                >
+                  <span>Pedir Alfarroba (R$ 36) →</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Preço fechado R$ 19 / R$ 4 -->
+          <article class="product-card" data-depth-card>
+            <div class="card-badge">100% Natural</div>
+            <div class="card-visual">
+              <img src="assets/biscuits_natural.webp" alt="" class="card-shadow-layer" aria-hidden="true" />
+              <img src="assets/biscuits_natural.webp" alt="Biscoitos naturais de beterraba e spirulina" class="card-product-layer" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Biscoitos Beterraba &amp; Spirulina</h3>
+                <span class="card-price">R$ 19 (50g)</span>
+              </div>
+              <p>Estampados artesanalmente. Também disponíveis em lembrancinhas individuais por <strong>R$ 4</strong> (mín. 6 un.).</p>
+              <div class="card-quick-actions">
+                <a
+                  class="card-cta-btn"
+                  href="https://wa.me/message/RJTRWTKMEAOTO1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Olá Letty! 🦴 Quero pedir o pacote de 50g dos Biscoitos Naturais de Beterraba & Spirulina (R$ 19) que vi no site!"
+                >
+                  <span>Pedir pacote 50g (R$ 19) →</span>
+                </a>
+                <a
+                  class="card-cta-btn card-cta-secondary"
+                  href="https://wa.me/message/RJTRWTKMEAOTO1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Olá Letty! 🎁 Quero encomendar as Lembrancinhas de Biscoitos Naturais (R$ 4/un., mín. 6 un.) que vi no site! Quantidade desejada: ___"
+                >
+                  <span>Lembrancinhas (R$ 4) →</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 4: HISTÓRIA REAL (ZOOTECNISTA UFPR + AMORA) & SIMULADOR DE KIT
+         ============================================================ -->
+    <section class="story-section" id="historia" aria-label="Sobre a Confeitaria Letty">
+      <div class="container story-grid">
+        <div class="story-content">
+          <span class="section-kicker section-kicker-dark">QUEM FAZ • CURITIBA – PR</span>
+          <h2>Sabor de festa com a segurança de uma <em>Zootecnista</em>.</h2>
+          <p>
+            A <strong>Confeitaria Letty</strong> nasceu em 2023 pelas mãos da <strong>Letícia</strong>, curitibana formada em <strong>Zootecnia pela UFPR</strong>. Depois que sua cachorrinha <strong>Amora</strong> passou mal com petiscos industrializados, ela decidiu unir ciência nutricional e carinho para criar receitas verdadeiramente seguras para <strong>cães e gatos</strong>.
+          </p>
+
+          <div class="trust-pills">
+            <div class="trust-pill">
+              <strong>UFPR</strong>
+              <span>Formada em Zootecnia</span>
+            </div>
+            <div class="trust-pill">
+              <strong>0%</strong>
+              <span>Açúcar e corantes artificiais</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Cães &amp; Gatos</strong>
+              <span>Receitas adaptadas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Montador Interativo de Festa com Mensagem Pronta -->
+        <div class="kit-builder-card">
+          <span class="builder-tag">PEDIDO PRONTO EM 1 CLIQUE</span>
+          <h3>Monte a festa do seu pet</h3>
+          <p class="builder-sub">Marque o que deseja — já deixamos a mensagem pronta para você só enviar no WhatsApp:</p>
+
+          <div class="builder-options" id="builderOptions">
+            <label class="builder-opt">
+              <input type="checkbox" value="Bolo Personalizado (a partir de R$ 59)" checked />
+              <span>🎂 Bolo Personalizado (a partir de R$ 59)</span>
+            </label>
+            <label class="builder-opt">
+              <input type="checkbox" value="Cupcakes Pet" />
+              <span>🧁 Cupcakes Pet</span>
+            </label>
+            <label class="builder-opt">
+              <input type="checkbox" value="Coxinhas & Brigadeiros de Alfarroba" checked />
+              <span>🍗 Coxinhas &amp; Brigadeiros de Alfarroba</span>
+            </label>
+            <label class="builder-opt">
+              <input type="checkbox" value="Biscoitos Naturais 50g (R$ 19)" />
+              <span>🦴 Biscoitos Naturais 50g (R$ 19)</span>
+            </label>
+            <label class="builder-opt">
+              <input type="checkbox" value="Panetone Pet ~120g (R$ 36)" />
+              <span>🎄 Panetone Pet ~120g (R$ 36)</span>
+            </label>
+          </div>
+
+          <div class="builder-preview-box">
+            <div class="preview-header">
+              <span>Prévia da mensagem pronta</span>
+              <button type="button" class="copy-preview-btn" id="copyPreviewBtn">Copiar texto</button>
+            </div>
+            <p class="preview-text" id="builderPreviewText"></p>
+          </div>
+
+          <div class="builder-footer">
+            <span class="builder-count" id="builderCount">2 itens selecionados</span>
+            <a id="builderWhatsappBtn" class="builder-cta" href="https://wa.me/message/RJTRWTKMEAOTO1" target="_blank" rel="noopener noreferrer">
+              Enviar pedido no WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SEÇÃO 5: RODAPÉ EDITORIAL COM PALAVRA "LETTY" COBERTA DE CREME
+       ESCORRENDO CONFORME A ROLAGEM
+       ============================================================ -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <strong>Confeitaria Letty • Pet Food</strong>
+        <p>Bolos, kits festa, cupcakes, panetones e biscoitos naturais em Curitiba – PR.</p>
+      </div>
+      <div class="footer-col footer-links">
+        <a href="https://www.instagram.com/confeitarialetty_petfood/" target="_blank" rel="noopener noreferrer">@confeitarialetty_petfood</a>
+        <a
+          href="https://wa.me/message/RJTRWTKMEAOTO1"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-message="Olá Letty! 🐾 Vim pelo site da Confeitaria Letty e gostaria de fazer um orçamento para o meu pet!"
+        >WhatsApp de Orçamentos</a>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-stage" id="footerWordmarkStage">
+      <div class="wordmark-stack" aria-label="LETTY">
+        <img
+          src="assets/footer_letty_clean_base.webp"
+          alt="LETTY"
+          class="wordmark-base"
+        />
+        <img
+          src="assets/footer_letty_dripping.webp"
+          alt=""
+          aria-hidden="true"
+          class="wordmark-drip"
+          id="wordmarkDrip"
+        />
+      </div>
+      <p class="wordmark-caption">FEITO PARA CELEBRAR COM SEGURANÇA • CURITIBA – PR</p>
+    </div>
+
+    <div class="container footer-legal">
+      <span>© Confeitaria Letty Pet Food — Site conceito interativo de demonstração</span>
+      <span>@confeitarialetty_petfood</span>
+    </div>
+  </footer>
+
+  <!-- Toast discreto confirmando mensagem copiada quando usa o link curto do WhatsApp -->
+  <div class="wa-toast" id="waToast" role="status" aria-live="polite">
+    <strong>✓ Mensagem do pedido copiada!</strong>
+    <span>No WhatsApp da Letty, basta tocar em colar e enviar.</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
