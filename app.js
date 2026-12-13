@@ -18,7 +18,12 @@
        passam a abrir o WhatsApp com ?text=... preenchido nativamente!
      ------------------------------------------------------------------------ */
   const WHATSAPP_SHORT_LINK = "https://wa.me/message/RJTRWTKMEAOTO1";
-  const WHATSAPP_NUMBER = ""; // Ex: "5541999999999"
+  let WHATSAPP_NUMBER = ""; // Pode ser preenchido direto na planilha (linha config_whatsapp)!
+
+  // Planilha Google Sheets conectada ao vivo (aba "Cardapio")
+  const DEFAULT_SHEET_ID = "1t_O_2i8_E5mhWwpW6_Md9wM3ms2Ngyrc23TgOWeOTYQ";
+  const urlParams = new URLSearchParams(window.location.search);
+  const GOOGLE_SHEET_ID = (urlParams.get("sheet") || DEFAULT_SHEET_ID).trim();
 
   function buildWhatsappUrl(message) {
     if (WHATSAPP_NUMBER) {
@@ -395,4 +400,223 @@
   }
 
   wireWhatsappLinks();
+
+  /* ------------------------------------------------------------------------
+     7. SINCRONIZAÇÃO AO VIVO COM GOOGLE SHEETS (ABA "Cardapio")
+        Permite editar preços, textos, número do WhatsApp e pausar itens
+        direto pela planilha sem mexer em código!
+     ------------------------------------------------------------------------ */
+  function parseCsv(csvText) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < csvText.length; i++) {
+      const ch = csvText[i];
+      const next = csvText[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(cell.trim());
+        cell = "";
+      } else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && next === "\n") i++;
+        row.push(cell.trim());
+        if (row.some((v) => v !== "")) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell.trim());
+      if (row.some((v) => v !== "")) rows.push(row);
+    }
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.toLowerCase().trim());
+    return rows.slice(1).map((r) => {
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = (r[idx] || "").trim();
+      });
+      return obj;
+    });
+  }
+
+  function formatTemplate(tpl, vars) {
+    return (tpl || "")
+      .replace(/\{preco\}/gi, vars.preco || "")
+      .replace(/\{preco_secundario\}/gi, vars.precoSec || "")
+      .replace(/\{sabor\}/gi, vars.sabor || "Frango");
+  }
+
+  function applySheetData(items) {
+    const map = {};
+    items.forEach((item) => {
+      if (item.id) map[item.id] = item;
+    });
+
+    // 1. Número de WhatsApp opcional configurado na planilha
+    const cfgWa = map["config_whatsapp"];
+    if (cfgWa && cfgWa.preco_texto) {
+      const digits = cfgWa.preco_texto.replace(/\D/g, "");
+      if (digits.length >= 10) {
+        WHATSAPP_NUMBER = digits;
+      }
+    }
+
+    // 2. Atualiza dados do Hero (sabores conectados)
+    const heroBindings = [
+      { key: "morango", id: "bolo_morango" },
+      { key: "panetone", id: "panetone_pet" },
+      { key: "biscoitos", id: "biscoitos_naturais" },
+    ];
+    heroBindings.forEach(({ key, id }) => {
+      const row = map[id];
+      if (!row || !FLAVORS[key]) return;
+      if (row.titulo) FLAVORS[key].title = row.titulo;
+      if (row.descricao) FLAVORS[key].subtitle = row.descricao;
+      if (row.preco_texto) {
+        FLAVORS[key].price =
+          id === "biscoitos_naturais" && row.preco_secundario
+            ? `${row.preco_texto} • ${row.preco_secundario} lembrancinha`
+            : row.preco_texto;
+      }
+      if (row.mensagem_whatsapp) {
+        FLAVORS[key].waMessage = formatTemplate(row.mensagem_whatsapp, {
+          preco: row.preco_texto,
+          precoSec: row.preco_secundario,
+          sabor: "Frango ou Alfarroba",
+        });
+      }
+    });
+
+    // Reaplica o destaque ativo no Hero caso tenha mudado na planilha
+    const activeHero = FLAVORS[currentFlavorKey];
+    if (activeHero) {
+      heroTitle.textContent = activeHero.title;
+      heroSubtitle.textContent = activeHero.subtitle;
+      heroPricePill.textContent = activeHero.price;
+      if (heroDirectCta) {
+        heroDirectCta.dataset.waMessage = activeHero.waMessage;
+        heroDirectCta.href = buildWhatsappUrl(activeHero.waMessage);
+      }
+    }
+
+    // 3. Atualiza cada card do Cardápio e sua visibilidade (ativo = SIM / NAO)
+    document.querySelectorAll("[data-product-id]").forEach((card) => {
+      const id = card.dataset.productId;
+      const row = map[id];
+      if (!row) return;
+
+      const isActive = (row.ativo || "SIM").toUpperCase() !== "NAO";
+      card.style.display = isActive ? "" : "none";
+
+      const elTitle = card.querySelector('[data-field="titulo"]');
+      const elPrice = card.querySelector('[data-field="preco"]');
+      const elBadge = card.querySelector('[data-field="etiqueta"]');
+      const elDesc = card.querySelector('[data-field="descricao"]');
+
+      if (elTitle && row.titulo) elTitle.textContent = row.titulo;
+      if (elPrice && row.preco_texto) elPrice.textContent = row.preco_texto;
+      if (elBadge && row.etiqueta) elBadge.textContent = row.etiqueta;
+      if (elDesc && row.descricao) elDesc.textContent = row.descricao;
+
+      const waPrimary = card.querySelector('[data-field="wa-primary"]');
+      if (waPrimary && row.mensagem_whatsapp) {
+        waPrimary.dataset.waMessage = formatTemplate(row.mensagem_whatsapp, {
+          preco: row.preco_texto,
+          precoSec: row.preco_secundario,
+        });
+        if (id === "biscoitos_naturais" && row.preco_texto) {
+          const sp = waPrimary.querySelector("span");
+          if (sp) sp.textContent = `Pedir pacote (${row.preco_texto}) →`;
+        }
+      }
+
+      const waSec = card.querySelector('[data-field="wa-secondary"]');
+      if (waSec && row.preco_secundario) {
+        const sp = waSec.querySelector("span");
+        if (sp) sp.textContent = `Lembrancinhas (${row.preco_secundario}) →`;
+        waSec.dataset.waMessage = `Olá Letty! 🎁 Quero encomendar as Lembrancinhas de Biscoitos Naturais (${row.preco_secundario}/un., mín. 6 un.) que vi no site! Quantidade desejada: ___`;
+      }
+
+      const waFrango = card.querySelector('[data-field="wa-frango"]');
+      const waAlfarroba = card.querySelector('[data-field="wa-alfarroba"]');
+      if (waFrango && row.preco_texto) {
+        const sp = waFrango.querySelector("span");
+        if (sp) sp.textContent = `Pedir Frango (${row.preco_texto}) →`;
+        waFrango.dataset.waMessage = formatTemplate(row.mensagem_whatsapp, {
+          preco: row.preco_texto,
+          sabor: "Frango",
+        });
+      }
+      if (waAlfarroba && row.preco_texto) {
+        const sp = waAlfarroba.querySelector("span");
+        if (sp) sp.textContent = `Pedir Alfarroba (${row.preco_texto}) →`;
+        waAlfarroba.dataset.waMessage = formatTemplate(row.mensagem_whatsapp, {
+          preco: row.preco_texto,
+          sabor: "Alfarroba",
+        });
+      }
+    });
+
+    // 4. Atualiza opções do Montador de Kit Festa
+    const builderMeta = [
+      { id: "bolos_personalizados", icon: "🎂", label: "Bolo Personalizado" },
+      { id: "biscoitos_naturais", icon: "🦴", label: "Biscoitos Naturais" },
+      { id: "panetone_pet", icon: "🎄", label: "Panetone Pet ~120g" },
+    ];
+    builderMeta.forEach(({ id, icon, label }) => {
+      const row = map[id];
+      const opt = document.querySelector(`[data-builder-id="${id}"]`);
+      if (!row || !opt) return;
+      const isActive = (row.ativo || "SIM").toUpperCase() !== "NAO";
+      opt.style.display = isActive ? "" : "none";
+      const inp = opt.querySelector("input");
+      const sp = opt.querySelector("span");
+      if (!isActive && inp) inp.checked = false;
+      if (row.preco_texto && inp && sp) {
+        const txt = `${label} (${row.preco_texto})`;
+        inp.value = txt;
+        sp.textContent = `${icon} ${txt}`;
+      }
+    });
+
+    updateBuilder();
+    wireWhatsappLinks();
+  }
+
+  async function syncFromGoogleSheet() {
+    if (!GOOGLE_SHEET_ID) return;
+    const endpoint = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Cardapio&_t=${Date.now()}`;
+    try {
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (!res.ok) return;
+      const text = await res.text();
+      // Se a planilha ainda estiver privada, o Google redireciona para página HTML de login
+      if (!text || text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+        return;
+      }
+      const parsed = parseCsv(text);
+      if (parsed.length > 0) {
+        applySheetData(parsed);
+      }
+    } catch (_) {
+      // Fallback silencioso: mantém o cardápio padrão sem erro visual
+    }
+  }
+
+  syncFromGoogleSheet();
 })();

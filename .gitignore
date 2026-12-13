@@ -3,3 +3,5 @@ scripts/
 assets/pour_stage_*.webp
 .DS_Store
 Thumbs.db
+
+*.xlsx
